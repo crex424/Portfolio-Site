@@ -1,5 +1,20 @@
 // Import the express module
 import express, { urlencoded } from 'express';
+// Import the mysql2 module
+// Mysql2 allows Node.js to communicate with a MYSQL database
+import mysql2 from 'mysql2';
+
+// Import .env
+import dotenv from 'dotenv';
+dotenv.config();
+
+const pool = mysql2.createPool({
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    port: process.env.DB_PORT
+}).promise();
 
 // Create a instance of an
 // express application
@@ -27,21 +42,48 @@ app.get('/confirm', (req, res) => {
     res.render('confirm');;
 });
 
-app.get('/admin', (req, res) => {
-    res.render('admin', {guests});
+app.get('/admin', async(req, res) => {
+    try {
+        const [guests] = await pool.query('SELECT * FROM contact ORDER BY timestamp DESC');
+        console.log(guests);
+        res.render('admin', { guests });
+
+    } catch (err){
+        console.error('Database error: ', err);
+        res.status(500).send('Database error occurred.');
+    }
 });
 
 app.get('/contact', (req, res) => {
     res.render('contact');
 });
 
-app.post('/confirm',(req, res) => {
+app.post('/confirm', async(req, res) => {
     console.log(req.body);
 
     const guest = req.body;
     guest['timestamp'] = new Date();
 
-    guests.push(guest);
+     const sql = `INSERT INTO contact (fname, lname, jobTitle, company, linkedin, email, meet, other, message, mailingList, emailFormat)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+
+    const params = [
+        guest.fname,
+        guest.lname,
+        guest.jobTitle,
+        guest.company,
+        guest.linkedin,
+        guest.email,
+        guest.meet,
+        guest.other,
+        guest.message,
+        guest.mailingList,
+        guest.emailFormat
+    ]
+
+    const [result] = await pool.execute(sql, params);
+
+    guest.id = result.insertId;
     console.log(guest);
 
      res.render('confirm', {guest, guests});
