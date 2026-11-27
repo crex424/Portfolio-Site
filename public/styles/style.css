@@ -1,35 +1,4 @@
 
-/* @media only screen and (max-width: 600px) and (max-height: 900px) { 
-    body {
-        display: flex;
-        justify-content: flex-start;
-        flex-flow: column wrap;
-    }
-    
-    main {
-        display: flex;
-        justify-content: flex-start;
-        flex-flow: column wrap;
-        padding: 0%;
-        margin-left: 0rem;
-        margin-right: 0rem;
-    }
-
-    #row-one {
-        display: flex;
-        flex-flow: column wrap;
-    }
-
-    #row-two {
-        display: flex;
-        flex-flow: column wrap;
-    }
-
-    #row-three {
-        display: flex;
-        flex-flow: column wrap;
-    }
-} */
 *{
     box-sizing: border-box;
 }
@@ -164,7 +133,7 @@ select {
     display: flex;
     justify-content: center;
 
-    #job-nav{
+    #link-nav{
     display:flex;
     justify-content:space-evenly;
     flex-direction: row;
@@ -334,4 +303,55 @@ th {
 
 td:first-child, th:first-child {
      border-left: none;
+}
+
+/* Responsive design */
+@media screen and (min-width: 300px) { 
+    main {
+        display: flex;
+        justify-content: flex-start;
+        flex-flow: column wrap;
+        min-width: 100%;
+        max-width: 100%;
+    }
+
+    #row-one {
+        display: flex;
+        flex-flow: column wrap;
+    }
+
+    #row-two {
+        display: flex;
+        flex-flow: column wrap;
+    }
+
+    #row-three {
+        display: flex;
+        flex-flow: column wrap;
+    }
+
+    #portfolio-header > #nav-group {
+
+        #page-heading {
+            margin: 0;
+            font-size: 2.25rem;
+        }
+
+        #job-post-form {
+            padding: 0.5rem 0.25rem;
+            margin: .2em auto;
+        }
+
+        .form-legend {
+            width: 14rem;
+        }
+
+        #error-msg-date,
+        #error-msg-status {
+            margin-left: 0.55rem;
+            width: 19.063rem;
+        }
+
+        }
+    
 }
