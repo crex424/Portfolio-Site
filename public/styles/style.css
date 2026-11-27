@@ -311,6 +311,7 @@ td:first-child, th:first-child {
         display: flex;
         justify-content: flex-start;
         flex-flow: column wrap;
+        padding: 0.5rem;
         min-width: 100%;
         max-width: 100%;
     }
@@ -332,26 +333,87 @@ td:first-child, th:first-child {
 
     #portfolio-header > #nav-group {
 
+        #link-nav {
+            display: flex;
+            justify-content: space-evenly;
+            flex-direction: column;
+        }
+
         #page-heading {
             margin: 0;
             font-size: 2.25rem;
         }
-
-        #job-post-form {
-            padding: 0.5rem 0.25rem;
-            margin: .2em auto;
-        }
-
-        .form-legend {
-            width: 14rem;
-        }
-
-        #error-msg-date,
-        #error-msg-status {
-            margin-left: 0.55rem;
-            width: 19.063rem;
-        }
-
-        }
+    }
     
+}
+
+@media screen and (min-width: 600px) { 
+    main {
+        display: flex;
+        justify-content: flex-start;
+        flex-flow: column wrap;
+        padding: 0.5rem;
+        min-width: 90%;
+        max-width: 98%;
+    }
+
+    #row-one {
+        display: flex;
+        flex-flow: column wrap;
+    }
+
+    #row-two {
+        display: flex;
+        flex-flow: column wrap;
+    }
+
+    #row-three {
+        display: flex;
+        flex-flow: column wrap;
+    }
+
+    #portfolio-header > #nav-group {
+        #link-nav {
+            display:flex;
+            justify-content:space-evenly;
+            flex-direction: row;
+        }
+    }
+    
+}
+
+@media screen and (min-width: 1000px) {
+
+ main {
+        display: flex;
+        justify-content: flex-start;
+        flex-flow: column wrap;
+        padding: 0.5rem;
+        min-width: 60%;
+        max-width: 50%;
+    }
+
+    #row-one {
+        display: flex;
+        flex-flow: column wrap;
+    }
+
+    #row-two {
+        display: flex;
+        flex-flow: column wrap;
+    }
+
+    #row-three {
+        display: flex;
+        flex-flow: column wrap;
+    }
+
+    #portfolio-header > #nav-group {
+        #link-nav {
+            display:flex;
+            justify-content:space-evenly;
+            flex-direction: row;
+        }
+    }
+
 }
