@@ -38,12 +38,6 @@
     --primary-color: black;
 }
 
-
-/* #header {
-    display: flex;
-    justify-content: center;
-} */
-
 body {
     background-color: grey;
     margin: auto;
@@ -147,7 +141,7 @@ select {
     color: #ffffff;
     width: 100%;
     padding: 1rem;
-    background-color: black;
+    background-color: lightskyblue;
     display: flex;
     justify-content: center;
     flex-direction: row;
@@ -155,6 +149,10 @@ select {
 
  footer button {
     background-color: grey;
+ }
+
+ footer button:hover {
+    background-color: black;
  }
 
  #portfolio-header > #nav-group {
