@@ -24,8 +24,6 @@ const app = express();
 // for our server to listen on
 const PORT = 3003;
 
-const guests = [];
-
 // Enable static file serving
 app.use(express.static('public'));
 
@@ -36,10 +34,6 @@ app.use(express.urlencoded({ extended: true}));
 // Define a default route ("/")
 app.get('/', (req, res) => {
     res.render('home');
-});
-
-app.get('/confirm', (req, res) => {
-    res.render('confirm');;
 });
 
 app.get('/admin', async(req, res) => {
@@ -59,34 +53,38 @@ app.get('/contact', (req, res) => {
 });
 
 app.post('/confirm', async(req, res) => {
-    console.log(req.body);
+    try {
+        const guest = req.body;
+        guest['timestamp'] = new Date();
 
-    const guest = req.body;
-    guest['timestamp'] = new Date();
+        const sql = `INSERT INTO contact (fname, lname, jobTitle, company, linkedin, email, meet, other, message, mailingList, emailFormat)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
 
-     const sql = `INSERT INTO contact (fname, lname, jobTitle, company, linkedin, email, meet, other, message, mailingList, emailFormat)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        const params = [
+            guest.fname,
+            guest.lname,
+            guest.jobTitle,
+            guest.company,
+            guest.linkedin,
+            guest.email,
+            guest.meet,
+            guest.other,
+            guest.message,
+            guest.mailingList ?? null,
+            guest.emailFormat ?? null
+        ]
+    
+        const [result] = await pool.execute(sql, params);
+        guest.id = result.insertId;
+        console.log(guest);
+        res.render('confirm', {guest});
 
-    const params = [
-        guest.fname,
-        guest.lname,
-        guest.jobTitle,
-        guest.company,
-        guest.linkedin,
-        guest.email,
-        guest.meet,
-        guest.other,
-        guest.message,
-        guest.mailingList,
-        guest.emailFormat
-    ]
+    } catch (err) {
+        console.error('Database error: ', err);
+        res.status(500).send('Database error occurred.');
+    }
 
-    const [result] = await pool.execute(sql, params);
-
-    guest.id = result.insertId;
-    console.log(guest);
-
-     res.render('confirm', {guest, guests});
+    
 });
 
 // Start the server on the designated port
