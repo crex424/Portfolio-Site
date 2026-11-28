@@ -28,7 +28,7 @@ select {
     width: 100%;
 }
 
-#main {
+#contact-main {
     background-color: white;
     margin: 0 auto;
     width: 99%;
@@ -387,25 +387,39 @@ td:first-child, th:first-child {
  main {
         display: flex;
         justify-content: flex-start;
-        flex-flow: column wrap;
+        flex-flow: column;
         padding: 0.5rem;
         min-width: 60%;
         max-width: 50%;
     }
 
+    #contact-main {
+        background-color: white;
+        margin: 0 auto;
+        width: 99%;
+        padding: 0.5rem;
+        flex: 1;
+    }
+
     #row-one {
-        display: flex;
-        flex-flow: column wrap;
+        display: grid;
+        grid-template-columns: auto auto auto;
+        column-gap: 1rem;
+        padding-bottom: 1rem;
     }
 
     #row-two {
-        display: flex;
-        flex-flow: column wrap;
+        display: grid;
+        grid-template-columns: auto auto auto;
+        column-gap: 1rem;
+        padding-bottom: 1rem;
     }
 
     #row-three {
-        display: flex;
-        flex-flow: column wrap;
+        display: grid;
+        grid-template-columns: auto auto;
+        column-gap: 1rem;
+        padding-bottom: 1rem;
     }
 
     #portfolio-header > #nav-group {
