@@ -16,7 +16,6 @@ document.getElementById("contact-form").onsubmit = () => {
     }
 
    
-
     let regex = /^[^@]+@[^@]+\.[^@]+$/;
     let email = document.getElementById("email").value.trim();
     // Checks whether the email entered has a @ or . entered.
@@ -28,7 +27,7 @@ document.getElementById("contact-form").onsubmit = () => {
 
     // Checks whether the checkbox for email is checked.
     // Email is required if checked.
-    let emailMethodBtn = document.getElementById("mailing-list");
+    let emailMethodBtn = document.getElementById("mailingList");
     if (emailMethodBtn.checked && email == "") {
         document.getElementById("err-email").style.display = "block";
         isValid = false;
@@ -49,6 +48,7 @@ document.getElementById("contact-form").onsubmit = () => {
         isValid = false;
     }
 
+    // return isValid;
     return isValid;
 };
 
