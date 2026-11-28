@@ -1,7 +1,7 @@
 document.getElementById("contact-form").onsubmit = () => {
-    clearErrors();
-
+    
     let isValid = true;
+    clearErrors();
 
     let fname = document.getElementById("fname").value.trim();
     if (fname === "") {
@@ -46,7 +46,7 @@ document.getElementById("contact-form").onsubmit = () => {
     let whereMet = document.getElementById("meet").value;
     if (whereMet == "none") {
         document.getElementById("err-meet").style.display = "block";
-        isValid = false
+        isValid = false;
     }
 
     return isValid;
