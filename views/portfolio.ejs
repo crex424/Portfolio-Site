@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/Favcon.png">
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/style.css">
+    <title>Document</title>
+</head>
+<body>
+    <%-include('partials/header.ejs') %>
+    <main id="#portfolio-main">
+        <h1>Projects</h1>
+        <div class="card-grid">
+            <!-- Trade Site Card -->
+            <div class="card">
+                <img class="portfolio-img" src="images/trade-site.png" alt="Picture of the Trades Job Site Home page displaying a table full of job information">
+                <div class="card-body">
+                    <h3>Trade Board</h3>
+                    <ul>
+                        <li>We used node.js, sql2, .env, and ejs in our site.
+                            <ul>
+                                <li>Node.js to control server side.</li>
+                                <li>sql2 to connect and use CRUD functionality with the database</li>
+                                <li>.env to hide important information.</li>
+                                <li>EJS was used to dynamically display information inside a page.</li>
+                            </ul>
+                        </li>
+                        <li>My Role in the project</li>
+                            <ul>
+                                <li>Design</li>
+                                <li>Testing</li>
+                                <li>Styling</li>
+                                <li>Frontend</li>
+                            </ul>
+                    </ul>
+                    <a href="https://github.com/CMBCoding/Trades-Job-Board">Repository</a>
+                    <a href="http://164.92.98.250:3009/">Live Demo</a>
+                </div>
+            </div>
+            <!-- MicroJam Card -->
+             <div class="card">
+                <img class="portfolio-img" src="images/game.png" alt="Picture of the my partner, and I's game snap em up">
+                <div class="card-body">
+                    <h3>MicroJam: Snap Em Up</h3>
+                    <ul>
+                        <li>We used c++ and butano to create a Gameboy game.
+                            <ul>
+                                <li>c++ to create the game</li>
+                                <li>butano to use premade functions, and objects to make the game function</li>
+                            </ul>
+                        </li>
+                        <li>My Role in the project</li>
+                            <ul>
+                                <li>Design</li>
+                                <li>Testing</li>
+                                <li>Graphics</li>
+                                <li>Functionality</li>
+                            </ul>
+                    </ul>
+                    <a href="https://github.com/The-Arctic-Winter-7/microjamC24">Repository</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
