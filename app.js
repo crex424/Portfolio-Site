@@ -8,6 +8,7 @@ import mysql2 from 'mysql2';
 import dotenv from 'dotenv';
 dotenv.config();
 
+// Create a connection pool to database
 const pool = mysql2.createPool({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
@@ -36,6 +37,8 @@ app.get('/', (req, res) => {
     res.render('home');
 });
 
+// Create a route to admin page
+// Send database data to page
 app.get('/admin', async(req, res) => {
     try {
         const [guests] = await pool.query('SELECT * FROM contact ORDER BY timestamp DESC');
@@ -48,8 +51,14 @@ app.get('/admin', async(req, res) => {
     }
 });
 
+// Create a route to contact page
 app.get('/contact', (req, res) => {
     res.render('contact');
+});
+
+// Create a route to portfolio page
+app.get('/portfolio', (req, res) => {
+    res.render('portfolio');
 });
 
 app.post('/confirm', async(req, res) => {
