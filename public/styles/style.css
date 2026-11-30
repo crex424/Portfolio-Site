@@ -27,7 +27,7 @@ select {
     width: 100%;
 }
 
-#contact-main {
+#contact-main, #main {
     background-color: white;
     margin: 0 auto;
     width: 99%;
@@ -340,7 +340,7 @@ td:first-child, th:first-child {
 
 /* Responsive design */
 @media screen and (min-width: 300px) { 
-    #resume-main, #contact-main{
+    #resume-main, #contact-main, #main{
         display: flex;
         justify-content: flex-start;
         flex-flow: column wrap;
@@ -386,7 +386,7 @@ td:first-child, th:first-child {
 }
 
 @media screen and (min-width: 600px) { 
-    #resume-main, #contact-main {
+    #resume-main, #contact-main, #main {
         display: flex;
         justify-content: flex-start;
         flex-flow: column wrap;
