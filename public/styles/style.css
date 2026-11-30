@@ -14,10 +14,10 @@ body {
     min-height: 100vh;
 }
 
-input[type="text"], input[type="email"] {
+input[type="text"], input[type="email"], input[type="password"] {
     width: 100%;
     margin: 0rem 0rem 1rem 0rem;
-    padding: -75rem;
+    padding: 0.75rem;
 }
 
 select {
@@ -78,8 +78,7 @@ select {
 }
 
 #radio-btns{
-    padding-top: 1rem;
-}
+    padding-top: 1rem;}
 
 #check-box {
     padding-top: 1rem;
@@ -332,6 +331,12 @@ td:first-child, th:first-child {
 
 .card-body {
   padding: 1rem;
+}
+
+/* login styles */
+.login-error {
+    color: darkred;
+    font-weight: bold;
 }
 
 /* Responsive design */

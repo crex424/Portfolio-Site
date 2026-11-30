@@ -12,6 +12,13 @@
     <%-include('partials/header.ejs') %>
     <main id="contact-main">
         <h1 id="header">Contact Form</h1>
+        <!-- Display server-side error messages -->
+        <% if (errors) { %>
+            <% errors.forEach(error => { %>
+                <p><%= error %></p>
+            <% }) %>
+        <% } %>
+
         <form action="/confirm" method="post" id="contact-form">
             <div id="row-one">
                 <div class="content">
@@ -84,13 +91,14 @@
             </div>
             <div id="radio-btns">
                 <div id="emailFormat">
+                    <span id="err-format" class="err">Please select a email format!</span>
                     <label for="html">
                         Choose an email format:
                         <input type="radio" id="htmlFormat" class="eformat" name="emailFormat" value="HTML">
                         HTML
                     </label>
                     <label for="text-format">
-                        <input type="radio" id="textFormat" class="eformat" name="emailFormat" value="text">
+                        <input type="radio" id="textFormat" class="eformat" name="emailFormat" value="text" checked>
                         Text
                     </label>
                 </div>

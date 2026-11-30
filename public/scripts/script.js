@@ -27,8 +27,8 @@ document.getElementById("contact-form").onsubmit = () => {
 
     // Checks whether the checkbox for email is checked.
     // Email is required if checked.
-    let emailMethodBtn = document.getElementById("mailingList");
-    if (emailMethodBtn.checked && email == "") {
+    let emailCheckbox = document.getElementById("mailingList");    
+    if (emailCheckbox.checked && email == "") {
         document.getElementById("err-email").style.display = "block";
         isValid = false;
     }
@@ -51,7 +51,6 @@ document.getElementById("contact-form").onsubmit = () => {
     // return isValid;
     return isValid;
 };
-
 function clearErrors() {
     let errors = document.getElementsByClassName("err");
     for (let i = 0; i < errors.length; i++) {
