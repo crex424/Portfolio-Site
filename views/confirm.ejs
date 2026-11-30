@@ -24,11 +24,8 @@
             <p><strong>Add Me:</strong> <%= guest.mailingList %></p>
             <p><strong>Format:</strong> <%= guest.emailFormat %></p>
             <p><strong>Date and Time:</strong> <%= guest.timestamp.toLocaleString() %></p>
-
-            <!-- <a href="/contact">
-                <button type="submit" id="jobs-button">Contact Page</button>
-            </a> -->
         </div>
+        <%-include('partials/footer.ejs') %>
     </main>
 </body>
 </html>

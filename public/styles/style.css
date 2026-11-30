@@ -107,6 +107,7 @@ select {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: #ffffff;
     width: 100%;
+    margin-top: 0.5rem;
     padding: 1rem;
     background-color: lightskyblue;
     display: flex;
